@@ -1,0 +1,764 @@
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+  /* Background Palette */
+  --bg-deepest: #0d1117;
+  --bg-deep: #161b22;
+  --bg-surface: #1c2333;
+  --bg-elevated: #21293a;
+  --bg-hover: #2a3450;
+
+  /* Accent */
+  --accent: #58a6ff;
+  --accent-glow: rgba(88, 166, 255, 0.15);
+  --accent-muted: #388bfd;
+  --accent-bright: #79c0ff;
+
+  /* Text */
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+
+  /* Borders */
+  --border: rgba(99, 110, 123, 0.25);
+  --border-active: rgba(88, 166, 255, 0.4);
+
+  /* Semantic */
+  --green: #3fb950;
+  --orange: #d29922;
+  --red: #f85149;
+  --purple: #bc8cff;
+
+  /* Glass */
+  --glass-bg: rgba(22, 27, 34, 0.75);
+  --glass-border: rgba(99, 110, 123, 0.2);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(88, 166, 255, 0.1);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Font */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Transition */
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================
+   GLOBAL RESET
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-deepest);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* =============================================
+   APP LAYOUT
+   ============================================= */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-deepest);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* =============================================
+   TOOLBAR
+   ============================================= */
+.toolbar {
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 20;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.toolbar-group + .toolbar-group {
+  border-left: 1px solid var(--border);
+  margin-left: 4px;
+  padding-left: 8px;
+}
+
+.toolbar-title {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-bright);
+  letter-spacing: 0.5px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar-title .logo-icon {
+  font-size: 16px;
+}
+
+.toolbar button {
+  padding: 5px 10px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+
+.toolbar button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.toolbar button:active {
+  transform: scale(0.96);
+}
+
+.toolbar button .btn-icon {
+  font-size: 14px;
+}
+
+.toolbar button .shortcut-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 2px;
+  background: rgba(255,255,255,0.05);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar .search-toggle {
+  color: var(--accent);
+}
+
+.toolbar .search-toggle:hover {
+  background: var(--accent-glow);
+  color: var(--accent-bright);
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-header h3 .sidebar-icon {
+  font-size: 14px;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.sidebar-empty {
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.clip-item {
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.clip-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.clip-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+.clip-item:hover::before {
+  opacity: 1;
+}
+
+.clip-item-index {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* =============================================
+   EDITOR CONTAINER
+   ============================================= */
+.editor-container {
+  position: relative;
+  flex: 1;
+  background: var(--bg-deepest);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =============================================
+   EDITOR WRAPPER
+   ============================================= */
+.editor-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* =============================================
+   LINE NUMBERS
+   ============================================= */
+.line-numbers {
+  width: 60px;
+  min-width: 60px;
+  background: var(--bg-deepest);
+  color: var(--text-muted);
+  text-align: right;
+  padding: 12px 12px 12px 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  user-select: none;
+  border-right: 1px solid var(--border);
+  overflow-y: hidden;
+  line-height: 22px;
+}
+
+.line-numbers div {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: color var(--transition);
+}
+
+.active-line-number {
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+/* =============================================
+   CUSTOM EDITOR (DIV-BASED)
+   ============================================= */
+.editor-area {
+  flex: 1;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-deepest);
+  outline: none;
+  overflow-y: auto;
+  overflow-x: auto;
+  line-height: 22px;
+  cursor: text;
+  position: relative;
+  tab-size: 4;
+}
+
+.editor-line {
+  min-height: 22px;
+  line-height: 22px;
+  white-space: pre;
+  position: relative;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.editor-line.active-line {
+  background: rgba(88, 166, 255, 0.06);
+}
+
+/* =============================================
+   BLINKING CURSOR
+   ============================================= */
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin: 0 -1px;
+  border-radius: 1px;
+  box-shadow: 0 0 4px var(--accent-glow);
+}
+
+/* Textarea fallback (hidden but focusable) */
+.editor-hidden-textarea {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+.editor-area::-webkit-scrollbar,
+.sidebar-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.editor-area::-webkit-scrollbar-track,
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-area::-webkit-scrollbar-thumb,
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+.editor-area::-webkit-scrollbar-thumb:hover,
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* =============================================
+   SUGGESTIONS DROPDOWN
+   ============================================= */
+.suggestions-box {
+  position: absolute;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  min-width: 220px;
+  max-width: 320px;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.15s ease-out;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.suggestions-header {
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+
+.suggestion-item {
+  padding: 7px 12px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition);
+  border-left: 2px solid transparent;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: var(--accent-glow);
+  color: var(--text-primary);
+  border-left-color: var(--accent);
+}
+
+.suggestion-item .sug-icon {
+  color: var(--accent);
+  font-size: 12px;
+  width: 16px;
+  text-align: center;
+}
+
+.suggestion-item .sug-text {
+  flex: 1;
+}
+
+.suggestion-item .sug-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   FLOATING SEARCH PANEL
+   ============================================= */
+.search-panel {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 12px 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-md);
+  animation: slideDown 0.2s ease-out;
+  backdrop-filter: blur(16px);
+}
+
+.search-panel input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 160px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.search-panel input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.search-panel input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-panel button {
+  padding: 5px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.search-panel button:hover {
+  background: var(--accent-glow);
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+.search-panel .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.search-panel .close-btn:hover {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--red);
+}
+
+/* =============================================
+   STATUS BAR
+   ============================================= */
+.status-bar {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border);
+  padding: 3px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-height: 26px;
+  user-select: none;
+}
+
+.status-bar-left,
+.status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition);
+}
+
+.status-item:hover {
+  color: var(--text-primary);
+}
+
+.status-item .status-icon {
+  font-size: 12px;
+}
+
+.status-accent {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* =============================================
+   KEYBOARD SHORTCUTS MODAL
+   ============================================= */
+.shortcuts-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.shortcuts-modal {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: 480px;
+  max-height: 70vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.2s ease-out;
+}
+
+.shortcuts-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shortcuts-modal-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shortcuts-modal-header .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.shortcuts-modal-header .close-btn:hover {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--red);
+}
+
+.shortcuts-modal-body {
+  padding: 12px 20px 20px;
+  overflow-y: auto;
+  max-height: calc(70vh - 60px);
+}
+
+.shortcuts-section {
+  margin-bottom: 16px;
+}
+
+.shortcuts-section h4 {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(99, 110, 123, 0.1);
+}
+
+.shortcut-row:last-child {
+  border-bottom: none;
+}
+
+.shortcut-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.shortcut-keys {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.key {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  min-width: 22px;
+  text-align: center;
+}
+
+.key-plus {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* =============================================
+   EDITOR PLACEHOLDER
+   ============================================= */
+.editor-placeholder {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  pointer-events: none;
+  font-style: italic;
+}
